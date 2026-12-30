@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { serializeCsv } from '../lib/csv'
 import { formatNumber } from '../lib/stats'
 import type { Cell, Dataset } from '../lib/types'
 
@@ -36,6 +37,18 @@ export function DataTable({ dataset }: { dataset: Dataset }) {
     return out
   }, [dataset, filter, sort])
 
+  const downloadCsv = () => {
+    const blob = new Blob([serializeCsv(dataset.columns, rows)], { type: 'text/csv;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'datapeek.csv'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+
   const toggleSort = (key: string) => {
     setSort((s) => (s?.key === key ? (s.dir === 1 ? { key, dir: -1 } : null) : { key, dir: 1 }))
   }
@@ -57,6 +70,9 @@ export function DataTable({ dataset }: { dataset: Dataset }) {
             ? `${rows.length.toLocaleString()} rows`
             : `${rows.length.toLocaleString()} of ${dataset.rows.length.toLocaleString()} rows`}
         </span>
+        <button type="button" disabled={rows.length === 0} onClick={downloadCsv}>
+          download CSV ({rows.length.toLocaleString()} rows)
+        </button>
       </div>
       <div className="scroll">
         <table>
