@@ -22,6 +22,8 @@ data travels inside the URL fragment.
   nulls instead of poisoning a numeric column.
 - **Table.** Click a header to sort, type to filter across all columns,
   numeric columns right-aligned, 200 rows at a time with "show more".
+  Download all matching rows as CSV in the current sort order, including
+  rows beyond the current page. Numbers keep their full stored precision.
 - **Stats.** Per column: fill rate, distinct count, min/max, mean/median for
   numbers, top-5 values for everything else.
 - **Chart.** Bar or line with group-by and sum/avg/count/min/max, or a scatter
